@@ -1,0 +1,64 @@
+import streamlit as st
+import pandas as pd
+import pickle
+
+# Load model
+with open("FinalModel.pkl", "rb") as f:
+    model = pickle.load(f)
+
+st.title("💼 Salary Prediction App")
+
+# ----------- INPUTS -----------
+exp = st.slider("Experience (Years)", 0, 20, 1)
+
+job = st.selectbox("Job Role", [
+    "Data Analyst", "Business Analyst", "Data Scientist",
+    "Backend Developer", "Cloud Engineer", "Cybersecurity Analyst"
+])
+
+education = st.selectbox("Education Level", [
+    "High School", "Bachelor", "Master", "PhD"
+])
+
+skills = st.slider("Skills Count", 0, 20, 5)
+
+industry = st.selectbox("Industry", [
+    "IT", "Finance", "Healthcare"
+])
+
+location = st.selectbox("Location", [
+    "India", "USA", "Canada"
+])
+
+# ----------- BUTTON -----------
+if st.button("Predict Salary"):
+
+    input_data = pd.DataFrame({
+        "experience_years": [exp],
+        "skills_count": [skills],
+
+        # -------- JOB --------
+        "job_title_Data Analyst": [1 if job=="Data Analyst" else 0],
+        "job_title_Business Analyst": [1 if job=="Business Analyst" else 0],
+        "job_title_Data Scientist": [1 if job=="Data Scientist" else 0],
+        "job_title_Backend Developer": [1 if job=="Backend Developer" else 0],
+        "job_title_Cloud Engineer": [1 if job=="Cloud Engineer" else 0],
+        "job_title_Cybersecurity Analyst": [1 if job=="Cybersecurity Analyst" else 0],
+
+        # -------- EDUCATION --------
+        "education_level_High School": [1 if education=="High School" else 0],
+        "education_level_PhD": [1 if education=="PhD" else 0],
+
+        # -------- COMPANY --------
+        "company_size_Large": [1],
+        "company_size_Startup": [0],
+
+        # -------- LOCATION --------
+        "location_India": [1 if location=="India" else 0],
+        "location_USA": [1 if location=="USA" else 0],
+        "location_Canada": [1 if location=="Canada" else 0],
+    })
+
+    prediction = model.predict(input_data)
+
+    st.success(f"💰 Predicted Salary: ₹ {prediction[0]:,.2f}")
