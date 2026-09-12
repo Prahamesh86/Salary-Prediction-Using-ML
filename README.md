@@ -206,12 +206,6 @@ python -m streamlit run app.py
 
 ---
 
-# 🔐 Admin Access
-
-```text
-Username: Prathamesh
-Password: prathuu
-```
 
 ---
 
